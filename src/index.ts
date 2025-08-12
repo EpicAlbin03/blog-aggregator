@@ -1,4 +1,7 @@
+import { handlerAddFeed } from "./commands/addfeed"
+import { handlerAgg } from "./commands/agg"
 import { CommandsRegistry, registerCommand, runCommand } from "./commands/commands"
+import { handlerFeeds } from "./commands/feeds"
 import { handlerLogin } from "./commands/login"
 import { handlerRegister } from "./commands/register"
 import { handlerReset } from "./commands/reset"
@@ -10,6 +13,9 @@ async function main() {
   registerCommand(commandRegistry, "register", handlerRegister)
   registerCommand(commandRegistry, "reset", handlerReset)
   registerCommand(commandRegistry, "users", handlerUsers)
+  registerCommand(commandRegistry, "agg", handlerAgg)
+  registerCommand(commandRegistry, "addfeed", handlerAddFeed)
+  registerCommand(commandRegistry, "feeds", handlerFeeds)
 
   const args = process.argv.slice(2)
   if (args.length === 0) {

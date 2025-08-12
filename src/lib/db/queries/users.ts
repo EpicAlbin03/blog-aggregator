@@ -3,12 +3,17 @@ import { db } from ".."
 import { users } from "../schema"
 
 async function createUser(name: string) {
-  const [result] = await db.insert(users).values({ name: name }).returning()
-  return result
+  const [user] = await db.insert(users).values({ name: name }).returning()
+  return user
 }
 
 async function getUser(name: string) {
   const [user] = await db.select().from(users).where(eq(users.name, name))
+  return user
+}
+
+async function getUserById(id: string) {
+  const [user] = await db.select().from(users).where(eq(users.id, id))
   return user
 }
 
@@ -20,4 +25,4 @@ async function deleteUsers() {
   await db.delete(users)
 }
 
-export { createUser, getUser, deleteUsers, getUsers }
+export { createUser, getUser, deleteUsers, getUsers, getUserById }
