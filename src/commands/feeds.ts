@@ -1,4 +1,4 @@
-import { getFeeds } from "src/lib/db/queries/feed"
+import { getFeeds } from "src/lib/db/queries/feeds"
 import { getUserById } from "src/lib/db/queries/users"
 
 async function handlerFeeds(cmdName: string, ...args: string[]) {

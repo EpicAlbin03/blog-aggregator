@@ -1,6 +1,6 @@
-import { readConfig } from "src/config"
-import { createFeed } from "src/lib/db/queries/feed"
-import { getUser } from "src/lib/db/queries/users"
+import { getUserFromConfig } from "src/config"
+import { createFeedFollow } from "src/lib/db/queries/feed-follows"
+import { createFeed } from "src/lib/db/queries/feeds"
 import { Feed, User } from "src/lib/db/schema"
 
 async function handlerAddFeed(cmdName: string, ...args: string[]) {
@@ -10,12 +10,13 @@ async function handlerAddFeed(cmdName: string, ...args: string[]) {
 
   const name = args[0]
   const url = args[1]
-  const config = readConfig()
-  const username = config.currentUserName
-  const user = await getUser(username)
+  const user = await getUserFromConfig()
 
   const feed = await createFeed(name, url, user.id)
+  const feedFollow = await createFeedFollow(user.id, feed.id)
   printFeed(feed, user)
+  console.log(`Name: ${feedFollow.feedName}`)
+  console.log(`User: ${feedFollow.userName}`)
 }
 
 function printFeed(feed: Feed, user: User) {
