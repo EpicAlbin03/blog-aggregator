@@ -1,8 +1,15 @@
-import { CommandsRegistry, handlerLogin, registerCommand, runCommand } from "./commands"
+import { CommandsRegistry, registerCommand, runCommand } from "./commands/commands"
+import { handlerLogin } from "./commands/login"
+import { handlerRegister } from "./commands/register"
+import { handlerReset } from "./commands/reset"
+import { handlerUsers } from "./commands/users"
 
-function main() {
+async function main() {
   const commandRegistry: CommandsRegistry = {}
   registerCommand(commandRegistry, "login", handlerLogin)
+  registerCommand(commandRegistry, "register", handlerRegister)
+  registerCommand(commandRegistry, "reset", handlerReset)
+  registerCommand(commandRegistry, "users", handlerUsers)
 
   const args = process.argv.slice(2)
   if (args.length === 0) {
@@ -13,11 +20,13 @@ function main() {
   const command = args[0]
   const commandArgs = args.slice(1)
   try {
-    runCommand(commandRegistry, command, ...commandArgs)
+    await runCommand(commandRegistry, command, ...commandArgs)
   } catch (error) {
     console.error(`Error: ${(error as Error).message}`)
     process.exit(1)
   }
+
+  process.exit(0)
 }
 
 main()
