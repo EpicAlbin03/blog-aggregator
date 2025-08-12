@@ -1,9 +1,7 @@
-import { getUserFromConfig } from "src/config"
 import { getFeedFollowsForUser } from "src/lib/db/queries/feed-follows"
+import { User } from "src/lib/db/schema"
 
-async function handlerFollowing(cmdName: string, ...args: string[]) {
-  const user = await getUserFromConfig()
-
+async function handlerFollowing(cmdName: string, user: User, ...args: string[]) {
   const feedFollows = await getFeedFollowsForUser(user)
   if (feedFollows.length === 0) {
     console.log("You are not following any feeds.")

@@ -1,5 +1,9 @@
+import { User } from "src/lib/db/schema"
+
 type CommandHandler = (cmdName: string, ...args: string[]) => Promise<void>
 type CommandsRegistry = Record<string, CommandHandler>
+
+type UserCommandHandler = (cmdName: string, user: User, ...args: string[]) => Promise<void>
 
 function registerCommand(registry: CommandsRegistry, cmdName: string, handler: CommandHandler) {
   if (registry[cmdName]) {
@@ -16,5 +20,5 @@ async function runCommand(registry: CommandsRegistry, cmdName: string, ...args: 
   await handler(cmdName, ...args)
 }
 
-export type { CommandHandler, CommandsRegistry }
+export type { CommandHandler, CommandsRegistry, UserCommandHandler }
 export { registerCommand, runCommand }

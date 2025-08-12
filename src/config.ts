@@ -1,7 +1,6 @@
 import fs from "fs"
 import os from "os"
 import path from "path"
-import { getUser } from "./lib/db/queries/users"
 
 type Config = {
   dbUrl: string
@@ -12,13 +11,6 @@ function setUser(currentUserName: string): void {
   const config = readConfig()
   config.currentUserName = currentUserName
   writeConfig(config)
-}
-
-async function getUserFromConfig() {
-  const config = readConfig()
-  const username = config.currentUserName
-  const user = await getUser(username)
-  return user
 }
 
 function readConfig(): Config {
@@ -51,4 +43,4 @@ function validateConfig(rawConfig: any): Config {
   return rawConfig as Config
 }
 
-export { setUser, readConfig, getUserFromConfig }
+export { setUser, readConfig }
