@@ -1,6 +1,7 @@
 import { XMLParser } from "fast-xml-parser"
 
 type RSSFeed = {
+  id: string
   channel: {
     title: string
     link: string

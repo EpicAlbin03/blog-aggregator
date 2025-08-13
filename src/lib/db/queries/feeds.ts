@@ -1,4 +1,4 @@
-import { eq } from "drizzle-orm"
+import { eq, sql } from "drizzle-orm"
 import { db } from ".."
 import { feeds } from "../schema"
 
@@ -16,4 +16,24 @@ async function getFeedByUrl(url: string) {
   return feed
 }
 
-export { createFeed, getFeeds, getFeedByUrl }
+async function markFeedFetched(feedId: string) {
+  const [result] = await db
+    .update(feeds)
+    .set({
+      lastFetchedAt: new Date(),
+    })
+    .where(eq(feeds.id, feedId))
+    .returning()
+  return result
+}
+
+async function getNextFeedToFetch() {
+  const [result] = await db
+    .select()
+    .from(feeds)
+    .orderBy(sql`${feeds.lastFetchedAt} desc nulls first`)
+    .limit(1)
+  return result
+}
+
+export { createFeed, getFeeds, getFeedByUrl, markFeedFetched, getNextFeedToFetch }
