@@ -1,3 +1,5 @@
+Boot.dev [Build a Blog Aggregator in TypeScript](https://www.boot.dev/courses/build-blog-aggregator-typescript) course
+
 # Gator
 
 A simple RSS feed aggregator built with TypeScript and PostgreSQL.
